@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+﻿import { Link } from "react-router";
 import type { GameDetail } from "~/entities/game";
 import { FavoriteButton } from "~/features/favorite-button";
 import {
@@ -11,7 +11,7 @@ import { GameAbout } from "../GameAbout";
 import { GameFacts } from "../GameFacts";
 import { GameHero } from "../GameHero";
 import { GameScreenshots } from "../GameScreenshots";
-import { SystemRequirements } from "../SystemRequirements";
+import { SystemRequirements } from "~/pages/game-item/ui";
 
 type GameItemPageProps = {
   game: GameDetail;
@@ -26,7 +26,7 @@ const GameItemPage = ({ game }: GameItemPageProps) => {
       <div className="mb-8">
         <Link
           to="/"
-          className="text-sm font-medium text-mist transition-colors hover:text-phosphor"
+          className="text-sm font-medium text-mist transition-colors hover:text-phosphor focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-phosphor"
         >
           ← Back to catalog
         </Link>

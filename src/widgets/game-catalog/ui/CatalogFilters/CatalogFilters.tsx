@@ -1,4 +1,4 @@
-import {
+﻿import {
   GENRE_OPTIONS,
   PLATFORM_OPTIONS,
   SORT_OPTIONS,
@@ -17,7 +17,7 @@ const CatalogFilters = () => {
   } = useGameStore();
 
   return (
-    <div className="mb-6 flex flex-wrap items-center gap-4">
+    <div className="flex flex-wrap items-center gap-4">
       <Select
         id="game-sort"
         label="Sort by"

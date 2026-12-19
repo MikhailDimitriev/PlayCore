@@ -1,2 +1,1 @@
-export { default as FavoritesPage } from "./FavoritesPage";
-export { toFavoritesMeta } from "./model/favoritesPresentation";
+﻿export { default as FavoritesPage } from "./FavoritesPage";

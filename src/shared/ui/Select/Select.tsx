@@ -1,4 +1,4 @@
-type SelectOption<T extends string> = {
+﻿type SelectOption<T extends string> = {
   value: T;
   label: string;
 };
@@ -27,7 +27,7 @@ const Select = <T extends string>({
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value as T)}
-        className="rounded-lg border border-edge bg-surface-raised px-3 py-2 text-sm text-frost transition-colors hover:border-phosphor/70 focus:border-phosphor/70 focus:outline-none"
+        className="min-h-10 rounded-lg border border-edge bg-surface-raised px-3 py-2 text-sm text-frost transition-colors hover:border-phosphor/70 focus-visible:border-phosphor/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-phosphor"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>

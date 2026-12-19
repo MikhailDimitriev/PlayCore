@@ -1,6 +1,4 @@
-import type { GamePlatform, GameSortBy } from "./types";
-
-export const SORT_OPTIONS: ReadonlyArray<{ value: GameSortBy; label: string }> =
+﻿export const SORT_OPTIONS: ReadonlyArray<{ value: "release-date" | "popularity" | "alphabetical" | "relevance"; label: string }> =
   [
     { value: "popularity", label: "Most popular" },
     { value: "release-date", label: "Newest" },
@@ -8,7 +6,7 @@ export const SORT_OPTIONS: ReadonlyArray<{ value: GameSortBy; label: string }> =
     { value: "relevance", label: "Relevance" },
   ];
 
-export const PLATFORM_OPTIONS: ReadonlyArray<{ value: GamePlatform; label: string; }> = [
+export const PLATFORM_OPTIONS: ReadonlyArray<{ value: "pc" | "browser" | "all"; label: string }> = [
   { value: "all", label: "All" },
   { value: "pc", label: "PC" },
   { value: "browser", label: "Browser" },

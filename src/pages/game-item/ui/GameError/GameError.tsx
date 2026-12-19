@@ -1,4 +1,4 @@
-import { Link, isRouteErrorResponse } from "react-router";
+﻿import { Link, isRouteErrorResponse } from "react-router";
 
 type GameErrorProps = {
   error: unknown;
@@ -22,7 +22,7 @@ const GameError = ({ error }: GameErrorProps) => {
     <section className="py-10 inline-padding">
       <Link
         to="/"
-        className="text-sm font-medium text-mist transition-colors hover:text-phosphor"
+        className="text-sm font-medium text-mist transition-colors hover:text-phosphor focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-phosphor"
       >
         ← Back to catalog
       </Link>

@@ -1,6 +1,4 @@
-import {Link} from "react-router";
-
-const Footer = () => {
+﻿const Footer = () => {
   return (
     <footer className="border-t border-edge bg-surface-raised">
       <div className="w-full py-10 inline-padding">
@@ -10,20 +8,20 @@ const Footer = () => {
               PlayCore
             </p>
             <p className="mt-1 max-w-xs text-sm leading-relaxed text-mist">
-              A catalogue of free-to-play games for PC and browser.
+              A catalog of free-to-play games for PC and browser.
             </p>
           </div>
-          <Link
-            to="https://www.freetogame.com/api-doc"
+          <a
+            href="https://www.freetogame.com/api-doc"
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-mist transition-colors hover:text-phosphor"
+            className="text-sm text-mist transition-colors hover:text-phosphor focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-phosphor"
           >
             Game data: FreeToGame API
-          </Link>
+          </a>
         </div>
         <div className="mt-8 border-t border-edge pt-4 text-xs text-mist">
-          © 2026 PlayCore
+          © 2026 PlayCore. Data provided by FreeToGame API.
         </div>
       </div>
     </footer>

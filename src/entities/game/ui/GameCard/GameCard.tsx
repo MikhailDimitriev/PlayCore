@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import { Link } from "react-router";
+import { RemoteImage } from "~/shared/ui/RemoteImage";
 
 type GameCardProps = {
   id: number;
@@ -22,13 +23,16 @@ const GameCard = ({
     <div className="group relative">
       <Link
         to={`/game/${id}`}
-        className="flex flex-col overflow-hidden rounded-lg border border-edge bg-surface-raised transition-colors hover:border-phosphor/70"
+        className="flex h-full flex-col overflow-hidden rounded-lg border border-edge bg-surface-raised transition-colors hover:border-phosphor/70 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-phosphor"
       >
-        <img
+        <RemoteImage
           src={thumbnail}
-          alt={title}
+          alt=""
+          width={640}
+          height={360}
           loading="lazy"
-          className="aspect-video w-full object-cover"
+          decoding="async"
+          className="aspect-video w-full bg-edge/40 object-cover"
         />
         <div className="flex flex-1 flex-col gap-3 p-4">
           <h3 className="font-display text-lg font-semibold leading-snug text-frost text-overflow-1">

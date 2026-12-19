@@ -1,53 +1,25 @@
-import { create } from "zustand";
+﻿import { create } from "zustand";
 
-import { getGames } from "../../api";
-import type { Game, GameListParams, GamePlatform, GameSortBy } from "../types";
+import type { GamePlatform, GameSortBy } from "../types";
 
-interface GameStore {
-  games: Game[];
-  currentPage: number;
-  pageSize: number;
+interface GameFilterStore {
   sortBy: GameSortBy;
   platform: GamePlatform;
   genre: string;
-  isLoading: boolean;
-  errorMessage: string;
-  gamesFetch: (params?: GameListParams) => Promise<void>;
-  gamesPageSet: (page: number) => void;
   gamesSortSet: (sortBy: GameSortBy) => void;
   gamesPlatformSet: (platform: GamePlatform) => void;
   gamesGenreSet: (genre: string) => void;
+  gamesFiltersReset: () => void;
 }
 
-export const useGameStore = create<GameStore>((set) => ({
-  games: [],
-  currentPage: 1,
-  pageSize: 12,
-  sortBy: "popularity",
-  platform: "all",
+const defaultFilters = {
+  sortBy: "popularity" as GameSortBy,
+  platform: "all" as GamePlatform,
   genre: "",
-  isLoading: false,
-  errorMessage: "",
+};
 
-  gamesFetch: async (params) => {
-    set({ isLoading: true, errorMessage: "" });
-
-    try {
-      const games = await getGames(params);
-      set({ games, currentPage: 1 });
-
-    } catch (error) {
-      set({ errorMessage: "Something went wrong. Please try again later." });
-      console.log(error);
-
-    } finally {
-      set({ isLoading: false });
-    }
-  },
-
-  gamesPageSet: (page) => {
-    set({ currentPage: page });
-  },
+export const useGameStore = create<GameFilterStore>((set) => ({
+  ...defaultFilters,
 
   gamesSortSet: (sortBy) => {
     set({ sortBy });
@@ -59,5 +31,9 @@ export const useGameStore = create<GameStore>((set) => ({
 
   gamesGenreSet: (genre) => {
     set({ genre });
+  },
+
+  gamesFiltersReset: () => {
+    set(defaultFilters);
   },
 }));

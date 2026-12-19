@@ -1,15 +1,18 @@
-import { useGameStore } from "~/entities/game";
+﻿import type { Game } from "~/entities/game";
 import { GameCatalog } from "~/widgets/game-catalog";
 import { HomeHero } from "./ui/HomeHero";
 
-const HomePage = () => {
-  const totalCount = useGameStore((state) => state.games.length);
+type HomePageProps = {
+  initialGames: Game[];
+  initialError?: string;
+};
 
+const HomePage = ({ initialGames, initialError = "" }: HomePageProps) => {
   return (
     <div className="py-10 inline-padding">
-      <HomeHero totalCount={totalCount} />
+      <HomeHero />
 
-      <GameCatalog />
+      <GameCatalog initialGames={initialGames} initialError={initialError} />
     </div>
   );
 };

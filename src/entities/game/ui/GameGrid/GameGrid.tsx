@@ -1,10 +1,9 @@
-import type { ReactNode } from "react";
-import type { Game } from "../../model/types";
+﻿import type { Game } from "~/entities/game";
 import { GameCard } from "../GameCard";
 
 type GameGridProps = {
   games: Game[];
-  renderAction?: (game: Game) => ReactNode;
+  renderAction?: (game: Game) => React.ReactNode;
 };
 
 const GameGrid = ({ games, renderAction }: GameGridProps) => {
