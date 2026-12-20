@@ -22,8 +22,8 @@ const GameItemPage = ({ game }: GameItemPageProps) => {
   const hero = toGameHeroData(game);
 
   return (
-    <article className="py-10 inline-padding">
-      <div className="mb-8">
+    <article className="py-6 inline-padding">
+      <div className="mb-6">
         <Link
           to="/"
           className="inline-flex min-h-10 items-center text-sm font-medium text-mist transition-colors hover:text-phosphor focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-phosphor"

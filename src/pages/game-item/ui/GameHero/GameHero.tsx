@@ -23,7 +23,7 @@ const GameHero = ({ hero }: GameHeroProps) => {
         <div className="absolute inset-0 bg-linear-to-t from-surface via-surface/85 to-transparent" />
       </div>
 
-      <div className="relative -mt-20 px-6 pb-8 sm:-mt-24 sm:px-10 sm:pb-10">
+      <div className="relative -mt-20 px-3 pb-8 sm:-mt-24 sm:px-10 sm:pb-4">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
           <div>
             <h1 className="font-display text-3xl font-semibold tracking-tight text-frost sm:text-5xl">
