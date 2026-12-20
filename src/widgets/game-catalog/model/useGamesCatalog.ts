@@ -1,94 +1,54 @@
-﻿import { useEffect, useRef, useState } from "react";
-import { getGames, useGameStore } from "~/entities/game";
+﻿import { useEffect, useRef } from "react";
+import { useNavigation, useRevalidator } from "react-router";
+
 import type { Game } from "~/entities/game";
+import { useCatalogParams } from "./useCatalogParams";
 
 type UseGamesCatalogArgs = {
   initialGames: Game[];
   initialError?: string;
 };
 
+const PAGE_SIZE = 12;
+
 export const useGamesCatalog = ({ initialGames, initialError = "" }: UseGamesCatalogArgs) => {
-  const { sortBy, platform, genre } = useGameStore();
-  const [games, setGames] = useState<Game[]>(initialGames);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState(initialError);
+  const { params, setPage, reset } = useCatalogParams();
+  const navigation = useNavigation();
+  const revalidator = useRevalidator();
   const listRef = useRef<HTMLDivElement>(null);
-  const isFirstRender = useRef(true);
-  const pageSize = 12;
+
+  const pagesCount = Math.ceil(initialGames.length / PAGE_SIZE);
+  const currentPage = Math.min(params.page, Math.max(pagesCount, 1));
 
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
+    if (params.page !== currentPage) {
+      setPage(currentPage, true);
     }
+  }, [currentPage, params.page, setPage]);
 
-    let isCancelled = false;
-
-    const loadGames = async () => {
-      setIsLoading(true);
-      setErrorMessage("");
-
-      try {
-        const nextGames = await getGames({
-          sortBy,
-          platform,
-          category: genre || undefined,
-        });
-
-        if (isCancelled) return;
-        setGames(nextGames);
-        setCurrentPage(1);
-      } catch {
-        if (isCancelled) return;
-        setErrorMessage("Something went wrong while loading games. Please try again.");
-      } finally {
-        if (!isCancelled) setIsLoading(false);
-      }
-    };
-
-    void loadGames();
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [sortBy, platform, genre]);
-
-  const pagesCount = Math.ceil(games.length / pageSize);
-  const safeCurrentPage = Math.min(currentPage, Math.max(pagesCount, 1));
-  const startIndex = (safeCurrentPage - 1) * pageSize;
-  const visibleGames = games.slice(startIndex, startIndex + pageSize);
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const visibleGames = initialGames.slice(startIndex, startIndex + PAGE_SIZE);
+  const isLoading = navigation.state !== "idle" || revalidator.state !== "idle";
 
   const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+    setPage(page);
     listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const retry = () => {
-    setCurrentPage(1);
-    setIsLoading(true);
-    setErrorMessage("");
-    void getGames({ sortBy, platform, category: genre || undefined })
-      .then((nextGames) => {
-        setGames(nextGames);
-      })
-      .catch(() => {
-        setErrorMessage("Something went wrong while loading games. Please try again.");
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
+    void revalidator.revalidate();
   };
 
   return {
-    currentPage: safeCurrentPage,
+    currentPage,
     visibleGames,
     pagesCount,
-    totalCount: games.length,
+    totalCount: initialGames.length,
     isLoading,
-    errorMessage,
+    errorMessage: initialError,
     listRef,
     handlePageChange,
     retry,
+    reset,
   };
 };

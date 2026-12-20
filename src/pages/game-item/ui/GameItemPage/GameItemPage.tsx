@@ -26,7 +26,7 @@ const GameItemPage = ({ game }: GameItemPageProps) => {
       <div className="mb-8">
         <Link
           to="/"
-          className="text-sm font-medium text-mist transition-colors hover:text-phosphor focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-phosphor"
+          className="inline-flex min-h-10 items-center text-sm font-medium text-mist transition-colors hover:text-phosphor focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-phosphor"
         >
           ← Back to catalog
         </Link>
@@ -46,12 +46,12 @@ const GameItemPage = ({ game }: GameItemPageProps) => {
           )}
         </div>
 
-        <aside className="space-y-12">
+        <div className="space-y-12">
           <GameFacts facts={toGameFacts(game)} />
           {game.minimumSystemRequirements && (
             <SystemRequirements requirements={game.minimumSystemRequirements} />
           )}
-        </aside>
+        </div>
       </div>
     </article>
   );

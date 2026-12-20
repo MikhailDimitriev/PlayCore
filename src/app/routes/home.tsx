@@ -1,12 +1,25 @@
 ﻿import type { Route } from "./+types/home";
-import { getGames } from "~/entities/game";
+import { filterGamesBySearch, getGames } from "~/entities/game";
 import { HomePage } from "~/pages/home";
+import { parseCatalogParams } from "~/widgets/game-catalog";
 import { createMeta, SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE } from "~/shared/config/site";
 
-export const loader = async () => {
+export const loader = async ({ request }: Route.LoaderArgs) => {
+  const { sortBy, platform, genre, search } = parseCatalogParams(
+    new URL(request.url).searchParams,
+  );
+
   try {
-    const games = await getGames({ sortBy: "popularity", platform: "all" });
-    return { games, initialError: "" };
+    const games = await getGames({
+      sortBy,
+      platform,
+      category: genre || undefined,
+    });
+
+    return {
+      games: filterGamesBySearch(games, search),
+      initialError: "",
+    };
   } catch {
     return {
       games: [],

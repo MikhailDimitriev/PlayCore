@@ -1,5 +1,4 @@
-﻿import { useGameStore } from "~/entities/game";
-import type { Game } from "~/entities/game";
+﻿import type { Game } from "~/entities/game";
 import { Pagination } from "~/shared/ui/Pagination";
 import { useGamesCatalog } from "../../model/useGamesCatalog";
 import { CatalogFilters } from "../CatalogFilters";
@@ -11,7 +10,6 @@ type GameCatalogProps = {
 };
 
 const GameCatalog = ({ initialGames, initialError = "" }: GameCatalogProps) => {
-  const gamesFiltersReset = useGameStore((state) => state.gamesFiltersReset);
   const {
     currentPage,
     visibleGames,
@@ -22,6 +20,7 @@ const GameCatalog = ({ initialGames, initialError = "" }: GameCatalogProps) => {
     listRef,
     handlePageChange,
     retry,
+    reset,
   } = useGamesCatalog({ initialGames, initialError });
 
   return (
@@ -66,11 +65,11 @@ const GameCatalog = ({ initialGames, initialError = "" }: GameCatalogProps) => {
         <div className="rounded-xl border border-edge bg-surface-raised p-10 text-center">
           <p className="text-lg font-medium text-frost">No games found</p>
           <p className="mt-2 text-sm text-mist">
-            Try a different platform, genre, or sorting option.
+            Try a different search, platform, genre, or sorting option.
           </p>
           <button
             type="button"
-            onClick={gamesFiltersReset}
+            onClick={reset}
             className="mt-5 inline-flex min-h-10 items-center justify-center rounded-lg bg-phosphor px-5 py-2.5 font-display text-sm font-semibold text-surface transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-phosphor"
           >
             Reset filters

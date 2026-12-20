@@ -35,9 +35,9 @@ const GameCard = ({
           className="aspect-video w-full bg-edge/40 object-cover"
         />
         <div className="flex flex-1 flex-col gap-3 p-4">
-          <h3 className="font-display text-lg font-semibold leading-snug text-frost text-overflow-1">
+          <h2 className="font-display text-lg font-semibold leading-snug text-frost text-overflow-1">
             {title}
-          </h3>
+          </h2>
           <p className="mt-auto text-sm text-mist">
             {genre} · {platform}
           </p>

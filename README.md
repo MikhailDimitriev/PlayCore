@@ -21,6 +21,8 @@ Catalog and game detail screenshots are included. The favorites and demo GIF pla
 - SSR catalog with server-side initial data loading.
 - Sorting by popularity, release date, name, and relevance.
 - Filtering by platform and genre.
+- Search by game title with debounced URL updates.
+- Shareable catalog state: filters, search, and page are stored in query params.
 - Pagination with responsive controls.
 - Dedicated game page with description, screenshots, facts, and system requirements.
 - Favorites with add/remove controls, counter in the header, and a dedicated `/favorites` page.
@@ -112,8 +114,6 @@ Replace `public/og-image.png` with your own social sharing image (recommended si
 
 ## Possible improvements
 
-- Move filters and page number into URL query parameters for shareable catalog states.
-- Add search by game title.
 - Add automated tests and CI checks.
 - Add client-side caching and request deduplication.
 - Add a custom domain and record a demo GIF.

@@ -15,7 +15,7 @@
             href="https://www.freetogame.com/api-doc"
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-mist transition-colors hover:text-phosphor focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-phosphor"
+            className="inline-flex min-h-10 items-center text-sm text-mist transition-colors hover:text-phosphor focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-phosphor"
           >
             Game data: FreeToGame API
           </a>

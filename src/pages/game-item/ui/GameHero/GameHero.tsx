@@ -20,7 +20,7 @@ const GameHero = ({ hero }: GameHeroProps) => {
           decoding="async"
           className="aspect-16/7 w-full bg-edge/40 object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/85 to-transparent" />
       </div>
 
       <div className="relative -mt-20 px-6 pb-8 sm:-mt-24 sm:px-10 sm:pb-10">
